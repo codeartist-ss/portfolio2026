@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sajal Sajjad · codeartist</title>
+  <meta name="claude:search" content="A personal portfolio website for Sajal Sajjad, a FinTech student. Visitors scroll through a dreamy pastel 3D world of floating objects, with project exhibits, an experience timeline, awards, skills and contact links. Playful, surreal, scroll-driven Three.js portfolio.">
+  <meta name="description" content="Sajal Sajjad: FinTech undergraduate at FAST NUCES, Islamabad, with hands-on experience in full-stack web development, research, financial analysis, programming and business development.">
+  <meta name="theme-color" content="#FFF4E6">
+  <meta property="og:title" content="Sajal Sajjad · codeartist">
+  <meta property="og:description" content="FinTech student who codes, designs, researches and leads.">
+  <meta property="og:type" content="website">
+  <!-- PLACEHOLDER: social preview image. Add a 1200x630 image at assets/og-image.png and set the full URL below. -->
+  <meta property="og:image" content="assets/og-image.png">
+  <!-- PLACEHOLDER: the deployed site address, e.g. https://codeartist-ss.github.io/ -->
+  <meta property="og:url" content="https://example.com/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Fonts (SIL Open Font License) served by Fontsource via jsDelivr -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/fraunces@5/full.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/fraunces@5/full-italic.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/dm-sans@5/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Themed loading screen (only shown when JavaScript runs) -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <svg class="loader__brush" viewBox="0 0 120 40" width="120" height="40">
+        <rect x="6" y="16" width="62" height="8" rx="4" fill="#FFC94A"/>
+        <rect x="64" y="14" width="14" height="12" rx="2" fill="#CDB8F2"/>
+        <path d="M78 14 C92 14 104 18 114 20 C104 22 92 26 78 26 Z" fill="#FF5A3C"/>
+      </svg>
+      <div class="loader__track"><div class="loader__paint" id="loader-paint"></div></div>
+      <p class="loader__code"><span class="loader__kw">dream</span>.load(<span id="loader-pct">0</span>%)</p>
+    </div>
+  </div>
+
+  <!-- Decorative 3D world. Everything it shows is also written below as text. -->
+  <canvas id="world" aria-hidden="true" tabindex="-1"></canvas>
+
+  <header class="topbar">
+    <a class="topbar__logo" href="#hero" aria-label="Sajal Sajjad, back to top">
+      <span aria-hidden="true">&lt;/&gt;</span> sajal
+    </a>
+    <nav class="topbar__nav" aria-label="Sections">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#involvement">Involvement</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#art">Art</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="calm-toggle" id="calm-toggle" type="button" aria-pressed="false" title="Calm mode: stills instead of flying">
+      <span class="calm-toggle__dot" aria-hidden="true"></span><span class="calm-toggle__label">Calm mode</span>
+    </button>
+  </header>
+
+  <main id="main">
+
+    <!-- 1. HERO -->
+    <section id="hero" class="stop stop--hero" data-stop="hero" aria-labelledby="hero-title">
+      <div class="panel panel--ghost hero">
+        <p class="eyebrow"><button class="eyebrow__btn" id="handle" type="button" tabindex="-1">// codeartist</button> · Islamabad, Pakistan</p>
+        <h1 id="hero-title" class="hero__name">Sajal <em>Sajjad</em></h1>
+        <!-- TAGLINE: placeholder pick. Alternatives to choose from:
+             1. "FinTech student who codes, designs, researches and leads."   (in use)
+             2. "Where finance, code and design meet."
+             3. "FinTech undergraduate building scalable things, with an artist's eye." -->
+        <p class="hero__tagline">FinTech student who codes, designs, researches and leads.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--coral" href="#projects">See the projects</a>
+          <a class="btn btn--ghost" href="#contact">Say hello</a>
+        </div>
+        <p class="scroll-hint" aria-hidden="true">scroll to drift <span>↓</span></p>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT + EDUCATION -->
+    <section id="about" class="stop" data-stop="about" aria-labelledby="about-title">
+      <div class="panel reveal">
+        <p class="eyebrow">// 01 · about</p>
+        <h2 id="about-title">Code, meet art.</h2>
+        <div class="about__row">
+          <img class="photo" src="assets/sajal.jpg" alt="Sajal holding a sunflower outside a flower shop" width="640" height="800">
+          <p class="lead">FinTech undergraduate at FAST NUCES with hands-on experience in full-stack web development, research, financial analysis, programming and business development. Builds and deploys scalable applications, with award-winning projects and academic honors.</p>
+        </div>
+        <div class="edu">
+          <h3>Education</h3>
+          <p class="edu__degree">BS Financial Technology</p>
+          <p>FAST National University of Computer and Emerging Sciences (FAST NUCES), Islamabad</p>
+          <dl class="stats">
+            <div><dt>Expected</dt><dd>2028</dd></div>
+            <div><dt>Dean's Honors List</dt><dd>4 <small>consecutive semesters</small></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROJECTS -->
+    <section id="projects" class="projects" aria-labelledby="projects-title">
+      <div class="section-intro panel panel--slim reveal">
+        <p class="eyebrow">// 02 · projects</p>
+        <h2 id="projects-title">The Gallery</h2>
+        <p>Six exhibits. Hover or focus one to wake it up.</p>
+      </div>
+
+      <article class="stop project" data-stop="p-police" aria-labelledby="pj-police">
+        <div class="panel reveal">
+          <h3 id="pj-police" class="project__title">Police</h3>
+          <ul class="bullets">
+            <li>Built a hackathon prototype of a B2B security layer that banks embed into their apps, aimed at fintech fraud in Pakistan.</li>
+            <li>Designed it around context-bound OTP, signed intents, a shadow ledger and a fraud registry shared across banks.</li>
+            <li>Drew on research into fintech scam victims to shape the customer-support and regulatory angles.</li>
+          </ul>
+          <ul class="chips" aria-label="Core ideas">
+            <li>Context-bound OTP</li><li>Signed intents</li><li>Shadow ledger</li><li>Shared fraud registry</li>
+          </ul>
+          <img class="shot" src="assets/police.jpg" alt="Police demo wallet: balance and sending stay hidden until the bank verifies the device" loading="lazy" width="1200" height="645">
+          <a class="btn btn--cobalt" href="https://police-cnxb.onrender.com/wallet/" target="_blank" rel="noopener">Visit Police <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
+      </article>
+
+      <article class="stop project" data-stop="p-climate" aria-labelledby="pj-climate">
+        <div class="panel reveal">
+          <p class="project__meta">April 2026 – Dec 2026</p>
+          <h3 id="pj-climate" class="project__title">Climate Lease</h3>
+          <ul class="bullets">
+            <li>Worked on a women-led climate-tech platform that gave property buyers climate-risk insights using climate change datasets.</li>
+            <li>Contributed to system design, requirement analysis and climate data validation.</li>
+          </ul>
+          <ul class="chips" aria-label="Built with">
+            <li>Python</li><li>Django</li><li>HTML</li><li>CSS</li><li>Render</li><li>ESG-focused environmental data</li>
+          </ul>
+          <img class="shot" src="assets/climate-lease.jpg" alt="Climate Lease home page with an address search for a property climate assessment" loading="lazy" width="1200" height="625">
+          <a class="btn btn--cobalt" href="https://climate-lease-frontend.onrender.com" target="_blank" rel="noopener">Visit Climate Lease <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
+      </article>
+
+      <article class="stop project" data-stop="p-centrella" aria-labelledby="pj-centrella">
+        <div class="panel reveal">
+          <p class="project__meta">Contour Software · June 2026 – July 2026</p>
+          <h3 id="pj-centrella" class="project__title">Centrella</h3>
+          <ul class="bullets">
+            <li>Built and deployed an AI-powered hospital management platform in 6 weeks: authentication, inventory, blood bank management, audit logs, alerts and an admin dashboard.</li>
+            <li>Won the Best Problem Solver and Best Market Research awards.</li>
+          </ul>
+          <ul class="chips" aria-label="Built with">
+            <li>Python</li><li>Django</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Git</li><li>GitHub</li>
+          </ul>
+          <img class="shot" src="assets/centrella.jpg" alt="Centrella hospital management dashboard" loading="lazy" width="1200" height="627">
+          <a class="btn btn--cobalt" href="https://centrella.vercel.app" target="_blank" rel="noopener">Visit Centrella <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
+      </article>
+
+      <article class="stop project" data-stop="p-whoami" aria-labelledby="pj-whoami">
+        <div class="panel reveal">
+          <p class="project__meta">Oct 2025 – Dec 2025</p>
+          <h3 id="pj-whoami" class="project__title">WHO AM I?</h3>
+          <ul class="bullets">
+            <li>Built a fully playable psychological horror game in C++ using OOP.</li>
+            <li>Used Stacks, Queues and Doubly Linked Lists for gameplay mechanics.</li>
+            <li>Designed an interactive narrative system that showed inheritance, encapsulation and polymorphism.</li>
+          </ul>
+          <ul class="chips" aria-label="Built with">
+            <li>C++</li><li>OOP</li><li>Stacks</li><li>Queues</li><li>Doubly Linked Lists</li>
+          </ul>
+          <img class="shot" src="assets/who-am-i.jpg" alt="WHO AM I? running in a console window" loading="lazy" width="1200" height="662">
+          <a class="btn btn--cobalt" href="https://github.com/codeartist-ss/WHO_AM_I" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
+      </article>
+
+      <article class="stop project" data-stop="p-bloodlink" aria-labelledby="pj-bloodlink">
+        <div class="panel reveal">
+          <p class="project__meta">March 2025 – May 2025</p>
+          <h3 id="pj-bloodlink" class="project__title">BloodLink</h3>
+          <ul class="bullets">
+            <li>Built a blood donation management platform with authentication, donor/recipient management, inventory and intelligent matching.</li>
+            <li>Re-engineered it from C++ into a full-stack Django app deployed with Netlify, Render and Supabase.</li>
+            <li>Used Binary Search Trees and Linked Lists for donor lookup and inventory in the original version.</li>
+          </ul>
+          <ul class="chips" aria-label="Built with">
+            <li>C++</li><li>Django</li><li>Netlify</li><li>Render</li><li>Supabase</li>
+          </ul>
+          <img class="shot" src="assets/bloodlink.jpg" alt="BloodLink admin console showing blood inventory by type" loading="lazy" width="1200" height="622">
+          <a class="btn btn--cobalt" href="https://frolicking-kringle-b5af3c.netlify.app" target="_blank" rel="noopener">Visit BloodLink <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
+      </article>
+
+      <article class="stop project" data-stop="p-eyecandy" aria-labelledby="pj-eyecandy">
+        <div class="panel reveal">
+          <h3 id="pj-eyecandy" class="project__title">eyecandy</h3>
+          <ul class="bullets">
+            <li>Built a fashion marketplace web app with Shop, Boards, Orders and Analytics views, where buyers browse and filter listed items by gender and category.</li>
+          </ul>
+          <img class="shot" src="assets/eyecandy.jpg" alt="eyecandy Discover page with a grid of clothing listings priced in PKR" loading="lazy" width="1200" height="630">
+          <a class="btn btn--cobalt" href="https://eyecandy-murex.vercel.app/" target="_blank" rel="noopener">Visit eyecandy <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
+      </article>
+    </section>
+
+    <!-- 4. EXPERIENCE -->
+    <section id="experience" class="experience" aria-labelledby="experience-title">
+      <div class="section-intro panel panel--slim reveal">
+        <p class="eyebrow">// 03 · experience</p>
+        <h2 id="experience-title">Stepping Stones</h2>
+        <p>Six islands, newest first. Hop along, or jump straight to one:</p>
+        <ol class="rail" id="rail">
+          <li><a href="#x-0">hbd Branding Agency</a></li>
+          <li><a href="#x-1">FAST NUCES</a></li>
+          <li><a href="#x-2">Contour Software · PS&amp;IT</a></li>
+          <li><a href="#x-3">Contour Software · SQA</a></li>
+          <li><a href="#x-4">NOWPDP</a></li>
+          <li><a href="#x-5">The Bayaan Initiative</a></li>
+        </ol>
+      </div>
+
+      <ol class="timeline">
+        <li class="stop job" id="x-0" data-stop="x-0">
+          <div class="panel reveal">
+            <p class="job__dates">Sept 2026 – Dec 2026</p>
+            <h3>CRM &amp; Automation Developer</h3>
+            <p class="job__org">hbd Branding Agency · Boca Raton, Florida (remote)</p>
+            <ul class="bullets">
+              <li>Created and optimised multiple business workflows in GoHighLevel.</li>
+              <li>Collaborated with cross-functional teams to integrate design decisions.</li>
+              <li>Helped with website development and brand image.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="stop job" id="x-1" data-stop="x-1">
+          <div class="panel reveal">
+            <p class="job__dates">Sept 2026 – Dec 2026</p>
+            <h3>Lab Demonstrator</h3>
+            <p class="job__org">FAST NUCES · Islamabad</p>
+            <ul class="bullets">
+              <li>Served as Data Analysis 2 lab demonstrator for 2nd-year students.</li>
+              <li>Supervised 30+ students, checked lab tasks and helped students understand analytical concepts.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="stop job" id="x-2" data-stop="x-2">
+          <div class="panel reveal">
+            <p class="job__dates">July 2026</p>
+            <h3>Professional Services &amp; IT (PS&amp;IT) Intern</h3>
+            <p class="job__org">Contour Software · Islamabad</p>
+            <ul class="bullets">
+              <li>Completed 5+ introductory cybersecurity modules using Linux, Kali Linux, Wireshark and TryHackMe.</li>
+              <li>Performed packet capture and network traffic analysis with Wireshark.</li>
+              <li>Built Linux command-line skills through hands-on networking and sysadmin labs (10+ commands).</li>
+            </ul>
+          </div>
+        </li>
+        <li class="stop job" id="x-3" data-stop="x-3">
+          <div class="panel reveal">
+            <p class="job__dates">June 2026 – July 2026</p>
+            <h3>Software Quality Assurance (SQA) Intern</h3>
+            <p class="job__org">Contour Software</p>
+            <ul class="bullets">
+              <li>Did manual and exploratory testing for enterprise SaaS applications during a 7-week internship.</li>
+              <li>Designed and executed 5–10 functional test cases; documented 5–10 defects in Jira.</li>
+              <li>Verified UI implementation against Figma specs; took part in Agile sprint planning.</li>
+              <li>Presented Centrella and won the Best Problem Solver and Best Market Research awards.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="stop job" id="x-4" data-stop="x-4">
+          <div class="panel reveal">
+            <p class="job__dates">Oct 2025 – Dec 2025</p>
+            <h3>Field Coordinator &amp; Documentary Researcher</h3>
+            <p class="job__org">NOWPDP · Islamabad</p>
+            <ul class="bullets">
+              <li>Conducted 4–5 interviews and produced a 10–15 minute documentary.</li>
+              <li>Managed classes of 10–15 students with disabilities.</li>
+              <li>Coordinated logistics for field visits across multiple community-based locations.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="stop job" id="x-5" data-stop="x-5">
+          <div class="panel reveal">
+            <p class="job__dates">Jan 2022 – Jan 2024</p>
+            <h3>Post Designer &amp; Social Media Coordinator</h3>
+            <p class="job__org">The Bayaan Initiative</p>
+            <ul class="bullets">
+              <li>Designed 25–30 social media assets in Canva and Adobe, increasing engagement by about 25%.</li>
+              <li>Produced campaign content for major fundraising initiatives.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 5. INVOLVEMENT & AWARDS -->
+    <section id="involvement" class="stop" data-stop="involvement" aria-labelledby="involvement-title">
+      <div class="panel reveal">
+        <p class="eyebrow">// 04 · involvement</p>
+        <h2 id="involvement-title">The Carnival</h2>
+        <ul class="invol">
+          <li>
+            <h3>Deputy Director, FinTech Events</h3>
+            <p class="job__org">ZENTA'27 · flagship event of FAST Management Sciences</p>
+          </li>
+          <li>
+            <h3>Head of Business Events (Baby Shark)</h3>
+            <p class="job__org">NasCon 2026, FAST NUCES · Aug 2026 – Dec 2026</p>
+            <p>Led planning and execution of business competitions and networking events, coordinated teams, volunteers and sponsors, and oversaw logistics and scheduling.</p>
+          </li>
+          <li>
+            <h3>Campus Ambassador</h3>
+            <p class="job__org">ISAAR FAST · July 2026 – Dec 2026</p>
+            <p>Supported digital marketing campaigns, volunteer projects and cleanup drives, plus branding and outreach.</p>
+          </li>
+          <li>
+            <h3>Public Relations and Marketing Officer</h3>
+            <p class="job__org">NasCon 2025, FAST NUCES · March 2025 – April 2026</p>
+            <p>Worked with 20–25 organizers on sponsorship outreach and marketing, contacted 10–15 universities, visited 3 campuses, and distributed press releases to local media.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="awards" class="stop" data-stop="awards" aria-labelledby="awards-title">
+      <div class="panel reveal">
+        <p class="eyebrow">// 05 · awards &amp; honors</p>
+        <h2 id="awards-title">Bouncy Things</h2>
+        <ul class="awards">
+          <li><span class="awards__icon" aria-hidden="true">🏆</span><div><strong>Best Problem Solver</strong><br>Contour Software</div></li>
+          <li><span class="awards__icon" aria-hidden="true">🎗️</span><div><strong>Best Market Research</strong><br>Contour Software</div></li>
+          <li><span class="awards__icon" aria-hidden="true">⭐</span><div><strong>Dean's Honors List</strong><br>FAST NUCES (4 consecutive semesters)</div></li>
+        </ul>
+        <button class="btn btn--ghost btn--small" type="button" id="boing">Bounce the trophy</button>
+      </div>
+    </section>
+
+    <!-- 6. SKILLS & CERTIFICATIONS -->
+    <section id="skills" class="stop" data-stop="skills" aria-labelledby="skills-title">
+      <div class="panel reveal">
+        <p class="eyebrow">// 06 · skills</p>
+        <h2 id="skills-title">The Toybox</h2>
+        <ul class="skills" id="skill-groups">
+          <li data-group="0" tabindex="0"><h3>Programming</h3><p>Python, C++, SQL, JavaScript, HTML, CSS, Django</p></li>
+          <li data-group="1" tabindex="0"><h3>Databases</h3><p>MySQL, Supabase</p></li>
+          <li data-group="2" tabindex="0"><h3>Tools</h3><p>Git, GitHub, Render, Netlify, Vercel, MS Access, draw.io</p></li>
+          <li data-group="3" tabindex="0"><h3>QA</h3><p>Manual, Exploratory and Regression Testing, Jira, Agile, Figma</p></li>
+          <li data-group="4" tabindex="0"><h3>Cybersecurity</h3><p>Linux, Kali Linux, Wireshark, TryHackMe</p></li>
+          <li data-group="5" tabindex="0"><h3>Analytics</h3><p>Excel, Power BI, Tableau, SPSS, Financial Analysis, Financial Modeling</p></li>
+          <li data-group="6" tabindex="0"><h3>Design</h3><p>Canva, Adobe, Picsart</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="certifications" class="stop" data-stop="certs" aria-labelledby="certs-title">
+      <div class="panel reveal">
+        <p class="eyebrow">// 07 · certifications</p>
+        <h2 id="certs-title">Paper Planes</h2>
+        <ul class="certs">
+          <li><strong>AI Fundamentals for Non-Data Scientists</strong><span>University of Pennsylvania (Coursera) · 2026</span></li>
+          <li><strong>Understanding Artificial Intelligence</strong><span>DataCamp · 2025</span></li>
+          <li><strong>Basic Data Descriptors, Statistical Distributions, and Application to Business Decisions</strong><span>Rice University (Coursera) · 2025</span></li>
+          <li><strong>How to Get Into Web Development</strong><span>University of Leeds / Institute of Coding (FutureLearn) · 2025</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ART -->
+    <section id="art" class="stop stop--art" data-stop="art" aria-labelledby="art-title">
+      <div class="panel panel--wide reveal">
+        <p class="eyebrow">// 08 · studio</p>
+        <h2 id="art-title">I am an artist.</h2>
+        <ul class="art">
+          <li><button type="button" class="art__btn" data-full="assets/art-city-rain.jpg"><img src="assets/art-city-rain.jpg" alt="Painting of a rainy city street at dusk, with yellow taxis and their reflections on wet road" loading="lazy" width="900" height="1422"></button><span>Rainy city street</span></li>
+          <li><button type="button" class="art__btn" data-full="assets/art-lemons.jpg"><img src="assets/art-lemons.jpg" alt="Still life painting of lemons on a plate, a glass and yellow roses beside a window" loading="lazy" width="900" height="1124"></button><span>Lemons by the window</span></li>
+          <li><button type="button" class="art__btn" data-full="assets/art-pencil-still-life.jpg"><img src="assets/art-pencil-still-life.jpg" alt="Pencil drawing of a bottle, a small teapot and an apple on draped cloth" loading="lazy" width="900" height="1176"></button><span>Pencil still life</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Artwork">
+      <img id="lightbox-img" src="" alt="">
+      <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Close">×</button>
+    </dialog>
+
+    <!-- 7. CONTACT -->
+    <section id="contact" class="stop stop--contact" data-stop="contact" aria-labelledby="contact-title">
+      <div class="panel reveal contact">
+        <p class="eyebrow">// 09 · contact</p>
+        <h2 id="contact-title">Send a paper plane my way.</h2>
+        <p>Based in Islamabad, Pakistan. The inbox is open.</p>
+        <ul class="contact__links">
+          <li><a class="btn btn--coral btn--big" href="mailto:sajalsajjad4@gmail.com"><span aria-hidden="true">✉</span> sajalsajjad4@gmail.com</a></li>
+          <li><a class="btn btn--cobalt btn--big" href="https://www.linkedin.com/in/sajal-sajjad-420186327" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a class="btn btn--ink btn--big" href="https://github.com/codeartist-ss" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© Sajal Sajjad · Every 3D object here is built from code, with no downloaded models.</p>
+    <p class="footer__credits">Made with <a href="https://threejs.org" target="_blank" rel="noopener">Three.js</a> (MIT). Fonts: Fraunces, DM Sans and JetBrains Mono (SIL Open Font License) via <a href="https://fontsource.org" target="_blank" rel="noopener">Fontsource</a>.</p>
+    <p class="footer__psst">psst… the handle is also a password.</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
